@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriScan – AI-Powered Pesticide Label Reader</title>
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="/logo.png" alt="AgriScan Logo" />
+        <div>
+          <div class="brand-title">AgriScan</div>
+          <div class="brand-sub" id="ui-subtitle">AI-Powered Pesticide Label Reader</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-page="dashboard">🏠 Dashboard</button>
+        <button class="nav-btn" data-page="scan">📷 Scan Pesticide</button>
+        <button class="nav-btn" data-page="history">🗂️ Scan History</button>
+        <button class="nav-btn" data-page="safety">🛡️ Safety Guidelines</button>
+        <button class="nav-btn" data-page="about">ℹ️ About AgriScan</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <label for="global-language">Language / भाषा</label>
+        <select id="global-language">
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Marathi">Marathi</option>
+        </select>
+        <div class="status-box" id="service-status-box">
+          Checking API status...
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- DASHBOARD PAGE -->
+      <section id="page-dashboard" class="page active">
+        <div class="hero">
+          <h1 id="hero-title">AgriScan — Understand Every Pesticide Label Clearly</h1>
+          <p id="hero-desc">
+            Upload or capture a photo of any pesticide bottle or packet. AgriScan extracts label text with real OCR,
+            highlights safety warnings, and translates complex instructions into simple, farmer-friendly guidance.
+          </p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 1.15rem;">
+          <div style="display:flex; align-items:center;">
+            <button class="btn btn-primary btn-full" id="cta-scan-new">🔍 Scan New Label</button>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Saved Scans</div>
+            <div class="stat-value" id="stat-total-scans">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">OCR Engine</div>
+            <div class="stat-value">Tesseract OCR</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">AI Service</div>
+            <div class="stat-value" id="stat-ai-mode">Offline Mode</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0;">Quick Upload</h3>
+            <label class="upload-zone" for="dash-file-input" style="display:block;">
+              <strong>Click to upload a pesticide label</strong><br />
+              <span style="color:#526656; font-size:0.86rem;">Supports JPG, JPEG, PNG (max 15 MB)</span>
+            </label>
+            <input type="file" id="dash-file-input" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden />
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0;">Quick Camera Capture</h3>
+            <p style="color:#526656; font-size:0.9rem; margin-top:0;">
+              Use your phone or laptop camera to capture a bottle or packet label directly.
+            </p>
+            <button class="btn btn-primary btn-full" id="dash-open-camera">📸 Open Camera Scanner</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0;">Recent Scan History</h3>
+            <div id="dash-recent-list"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0;">Quick Safety Reminders</h3>
+            <div class="banner-danger">
+              <strong>Always Check Before Mixing</strong><br />
+              Never exceed the dosage printed on the official bottle label.
+            </div>
+            <div class="banner-warning">
+              <strong>Wear Protective Gear (PPE)</strong><br />
+              Wear chemical-resistant gloves, mask, goggles, and full-sleeve clothes.
+            </div>
+            <div class="banner-tip">
+              <strong>Respect Pre-Harvest Interval (PHI)</strong><br />
+              Wait the full label-specified days before harvesting sprayed crops.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCAN PESTICIDE PAGE -->
+      <section id="page-scan" class="page">
+        <div class="hero">
+          <h1>Scan Pesticide Label</h1>
+          <p>Upload a JPG/JPEG/PNG photo or capture with your camera to extract product details, safety warnings, and farmer-friendly guidance.</p>
+        </div>
+
+        <div class="card no-print">
+          <div class="grid-2">
+            <div>
+              <label class="upload-zone" for="scan-file-input" style="display:block;">
+                <strong>Choose Label Image (JPG, JPEG, PNG)</strong><br />
+                <span style="color:#526656; font-size:0.85rem;">Tap or click to browse files</span>
+              </label>
+              <input type="file" id="scan-file-input" hidden />
+            </div>
+
+            <div>
+              <label class="upload-zone" for="camera-file-input" style="display:block;">
+                <strong>Capture with Device Camera</strong><br />
+                <span style="color:#526656; font-size:0.85rem;">Opens mobile camera or webcam photo capture</span>
+              </label>
+              <input type="file" id="camera-file-input" accept="image/*" capture="environment" hidden />
+              <div style="margin-top:0.55rem;">
+                <button class="btn btn-full" id="btn-webcam-toggle">🎥 Use Live Browser Webcam</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="webcam-box" style="display:none; margin-top:1rem; text-align:center;">
+            <video id="webcam-video" autoplay playsinline style="max-width:100%; max-height:300px; border-radius:12px; border:1px solid #dce7dd;"></video>
+            <div style="margin-top:0.5rem; display:flex; gap:0.6rem; justify-content:center;">
+              <button class="btn btn-primary" id="btn-webcam-snap">Capture Photo</button>
+              <button class="btn" id="btn-webcam-close">Close Webcam</button>
+            </div>
+          </div>
+
+          <div id="scan-error-box" class="banner-danger" style="display:none; margin-top:1rem;"></div>
+        </div>
+
+        <div id="preview-card" class="card no-print" style="display:none;">
+          <div class="grid-2">
+            <div style="text-align:center;">
+              <h4 style="margin-top:0;">Image Preview</h4>
+              <img id="scan-preview-img" class="preview-img" alt="Label Preview" />
+            </div>
+            <div>
+              <h4 style="margin-top:0;">Ready to Scan</h4>
+              <p style="color:#526656; font-size:0.9rem;">
+                AgriScan enhances contrast and runs real Tesseract OCR directly in your browser, then extracts 20 structured product and safety fields.
+              </p>
+              <label for="ocr-lang-select" style="font-size:0.85rem; font-weight:600;">Label Text Language (OCR)</label>
+              <select id="ocr-lang-select" class="input-text" style="margin:0.35rem 0 0.85rem 0;">
+                <option value="eng">English (eng)</option>
+                <option value="eng+hin">English + Hindi (eng+hin)</option>
+                <option value="eng+mar">English + Marathi (eng+mar)</option>
+              </select>
+              <div style="display:flex; flex-direction:column; gap:0.6rem;">
+                <button class="btn btn-primary btn-full" id="btn-run-ocr">Extract & Analyze Label</button>
+                <button class="btn btn-full" id="btn-remove-image">Remove / Replace Image</button>
+              </div>
+              <div id="ocr-progress-wrap" style="display:none; margin-top:0.85rem;">
+                <div id="ocr-progress-text" style="font-size:0.84rem; color:#1b5e20; font-weight:600;">Initializing OCR...</div>
+                <div class="progress-wrap"><div class="progress-bar" id="ocr-progress-bar"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="results-container" style="display:none;"></div>
+      </section>
+
+      <!-- SCAN HISTORY PAGE -->
+      <section id="page-history" class="page">
+        <div class="hero">
+          <h1>Scan History</h1>
+          <p>Search, inspect, export, or delete your saved pesticide label scans (stored locally in your browser).</p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="history-search" class="input-text" style="flex:1; min-width:220px;" placeholder="Search by product name, active ingredient, crop, or OCR text..." />
+            <button class="btn btn-danger" id="btn-clear-history">Clear All History</button>
+          </div>
+        </div>
+
+        <div id="history-detail-view" style="display:none;"></div>
+        <div id="history-list"></div>
+      </section>
+
+      <!-- SAFETY GUIDELINES PAGE -->
+      <section id="page-safety" class="page">
+        <div class="hero">
+          <h1>Safety Guidelines</h1>
+          <p>Essential pesticide handling, toxicity classification, personal protection, and emergency first-aid guidance.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="banner-danger">
+            <strong>RED — Extremely Toxic</strong><br />
+            Label: <em>POISON / DANGER</em>. Highest hazard. Handle only with full PPE.
+          </div>
+          <div class="banner-warning">
+            <strong>YELLOW — Highly Toxic</strong><br />
+            Label: <em>POISON</em>. Serious health risk if inhaled, swallowed, or touched.
+          </div>
+          <div class="card" style="border-left:6px solid #2563eb;">
+            <strong>BLUE — Moderately Toxic</strong><br />
+            Label: <em>DANGER / WARNING</em>. Always wear gloves, mask, and goggles.
+          </div>
+          <div class="banner-tip">
+            <strong>GREEN — Slightly Toxic</strong><br />
+            Label: <em>CAUTION</em>. Still hazardous—keep away from children and food.
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0;">Personal Protective Equipment (PPE)</h3>
+            <ul>
+              <li>Wear nitrile/rubber gloves when measuring and mixing concentrates.</li>
+              <li>Wear a protective mask or respirator to prevent inhaling spray drift.</li>
+              <li>Use safety goggles, full-sleeve shirt, long trousers, and closed boots.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Safe Spraying & Waiting Rules</h3>
+            <ul>
+              <li>Never exceed the label-recommended dosage.</li>
+              <li>Spray with the wind at your back; never clear nozzles with your mouth.</li>
+              <li>Strictly observe the <strong>Re-entry Interval (REI)</strong> and <strong>Pre-Harvest Interval (PHI)</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="banner-danger">
+          <strong>Emergency First Aid:</strong> Flush skin or eyes with clean running water for 15 minutes. Move affected person to fresh air.
+          Do not induce vomiting unless stated on the label. <strong>Always take the physical pesticide bottle to the doctor.</strong>
+        </div>
+      </section>
+
+      <!-- ABOUT PAGE -->
+      <section id="page-about" class="page">
+        <div class="hero">
+          <h1>About AgriScan</h1>
+          <p>Helping farmers understand pesticide bottle labels clearly in English, Hindi, and Marathi.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0;">How AgriScan Works</h3>
+            <ol>
+              <li><strong>Image Validation & Enhancement:</strong> Validates JPG/JPEG/PNG files, checks quality, and enhances contrast on a canvas.</li>
+              <li><strong>Real OCR Extraction:</strong> Extracts printed label text using Tesseract OCR.</li>
+              <li><strong>Structured Parsing:</strong> Detects 20 product & safety fields without inventing missing data (shows <em>"Not detected on label"</em>).</li>
+              <li><strong>Farmer-Friendly Explanation & Translation:</strong> Simplifies technical terms via configurable AI API or deterministic offline summary.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Verification & Safety Principle</h3>
+            <p>
+              AgriScan always distinguishes <strong>OCR-extracted label facts</strong> from <strong>simplified explanations</strong>.
+              Never rely solely on OCR when mixing chemicals—always double-check numbers on the physical bottle.
+            </p>
+            <p style="margin-bottom:0; color:#526656;">
+              Hosted on Vercel using static web frontend + Python Serverless API (<code>/api/analyze</code>).
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

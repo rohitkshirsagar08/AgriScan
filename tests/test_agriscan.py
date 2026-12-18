@@ -22,6 +22,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from api.analyze import process_analyze_payload
 from modules.ai_explainer import generate_explanation
 from modules.database import delete_scan, get_all_scans, get_scan_by_id, init_db, save_scan
 from modules.image_processing import validate_image_file
@@ -266,3 +267,30 @@ def test_10_offline_mode_without_api_key_and_exports(monkeypatch):
         raw_ocr_text="KISAN GUARD 17.8% SL",
     )
     assert pdf_bytes.startswith(b"%PDF")
+
+
+def test_11_vercel_analyze_api_endpoint(monkeypatch):
+    """Verify Vercel /api/analyze logic works cleanly for valid and empty OCR inputs."""
+    monkeypatch.delenv("AI_API_KEY", raising=False)
+
+    empty_res = process_analyze_payload({"ocr_text": "", "language": "English"})
+    assert empty_res["success"] is False
+    assert "No readable text" in empty_res["error"]
+
+    valid_res = process_analyze_payload(
+        {
+            "ocr_text": (
+                "KISAN GUARD 17.8% SL\n"
+                "Active Ingredient: Imidacloprid 17.8% SL\n"
+                "Dosage: 0.5 ml/L\n"
+                "Warning: Keep out of reach of children"
+            ),
+            "language": "English",
+            "confidence": 87.4,
+        }
+    )
+    assert valid_res["success"] is True
+    assert "Imidacloprid" in valid_res["product_info"]["active_ingredients"]
+    assert valid_res["explanation_mode"] == "offline_fallback"
+    assert valid_res["confidence"] == 87.4
+

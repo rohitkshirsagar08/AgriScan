@@ -85,9 +85,13 @@ python3 -m venv .venv
 
 ### Step 3: Install Python Dependencies
 
+For running the **local Streamlit + OpenCV + Tesseract desktop/web app**:
+
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-local.txt
 ```
+
+*(Note: `requirements.txt` at the repository root is kept lightweight for Vercel Python Serverless deployment.)*
 
 ---
 
@@ -116,7 +120,7 @@ AI_BASE_URL=
 
 ---
 
-## 6. How to Run the Application
+## 6. How to Run the Application Locally (Streamlit)
 
 Make sure your virtual environment is active, then run:
 
@@ -125,6 +129,22 @@ streamlit run app.py
 ```
 
 Open the local URL displayed in the terminal (typically `http://localhost:8501`) in your web browser.
+
+---
+
+## 6B. Deploy on Vercel (Production Web App)
+
+AgriScan includes a Vercel-native deployment setup:
+
+- `public/` — Responsive agricultural dashboard, camera/file upload, canvas image enhancement, browser-side **Tesseract.js** OCR (`eng`, `hin`, `mar`), and local browser scan history.
+- `api/analyze.py` & `api/health.py` — Lightweight Python serverless endpoints reusing `modules/information_extractor.py`, `modules/ai_explainer.py`, and `modules/translator.py`.
+- `vercel.json` — Configures Vercel to serve `public/` and deploy `api/*.py` within the serverless size limit using the minimal root `requirements.txt`.
+
+**To deploy on Vercel:**
+1. Go to https://vercel.com/new and import `rohitkshirsagar08/AgriScan`.
+2. Leave the **Framework Preset** as `Other` (handled automatically by `vercel.json`).
+3. *(Optional)* Add `AI_PROVIDER`, `AI_API_KEY`, and `AI_MODEL` in **Project Settings → Environment Variables** (works in offline rule-based mode without any key).
+4. Click **Deploy**.
 
 ---
 
