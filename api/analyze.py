@@ -10,14 +10,18 @@ farmer-friendly explanation with offline rule-based fallback.
 from __future__ import annotations
 
 import json
+import mimetypes
+import os
 import sys
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from typing import Any, Dict
+from urllib.parse import urlparse
 
 import requests
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+PUBLIC_DIR = ROOT_DIR / "public"
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
@@ -190,8 +194,47 @@ class handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _send_bytes(self, status_code: int, content_type: str, data: bytes) -> None:
+        self.send_response(status_code)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_OPTIONS(self) -> None:  # noqa: N802
         self._send_json(200, {"ok": True})
+
+    def do_GET(self) -> None:  # noqa: N802
+        req_path = urlparse(self.path or "/").path
+        if req_path == "/api/health":
+            ai_cfg = load_ai_config()
+            self._send_json(
+                200,
+                {
+                    "status": "ok",
+                    "service": "AgriScan Vercel API",
+                    "ai_configured": ai_cfg.is_configured,
+                    "ai_provider": ai_cfg.provider if ai_cfg.is_configured else "offline_fallback",
+                    "ai_model": ai_cfg.model if ai_cfg.is_configured else "",
+                    "env_has_key": bool(os.getenv("AI_API_KEY", "").strip()),
+                },
+            )
+            return
+
+        # Serve static assets from public/ if routed through the Python entrypoint
+        rel = "index.html" if req_path in ("", "/") else req_path.lstrip("/")
+        candidate = (PUBLIC_DIR / rel).resolve()
+        if str(candidate).startswith(str(PUBLIC_DIR.resolve())) and candidate.is_file():
+            ctype, _ = mimetypes.guess_type(str(candidate))
+            self._send_bytes(200, ctype or "application/octet-stream", candidate.read_bytes())
+            return
+
+        index_file = PUBLIC_DIR / "index.html"
+        if index_file.is_file():
+            self._send_bytes(200, "text/html; charset=utf-8", index_file.read_bytes())
+            return
+
+        self._send_json(404, {"success": False, "error": f"Route '{req_path}' not found."})
 
     def do_POST(self) -> None:  # noqa: N802
         try:
