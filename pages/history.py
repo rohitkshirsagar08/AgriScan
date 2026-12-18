@@ -158,7 +158,7 @@ def render() -> None:
                     f"""
                     <div class="agri-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                            <strong style="font-size:1.08rem; color:#1B5E20;">#{rec['id']} — {rec['product_name']}</strong>
+                            <strong style="font-size:1.08rem; color:#1F2937;">#{rec['id']} — {rec['product_name']}</strong>
                             <span class="badge-pill badge-green">{rec['created_at']} • OCR {float(rec.get('ocr_confidence', 0)):.0f}%</span>
                         </div>
                         <div style="margin-top:0.45rem; font-size:0.9rem; color:#324535;">

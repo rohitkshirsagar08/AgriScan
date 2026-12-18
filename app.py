@@ -63,7 +63,7 @@ def _render_sidebar() -> None:
                 f"""
                 <div style="line-height:1.2;">
                     <div style="font-size:1.3rem; font-weight:700; color:#FFFFFF;">AgriScan</div>
-                    <div style="font-size:0.75rem; color:#C8E6C9;">{t('app_subtitle', current_lang)}</div>
+                    <div style="font-size:0.75rem; color:#D1D5DB;">{t('app_subtitle', current_lang)}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,

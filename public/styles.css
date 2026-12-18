@@ -1,14 +1,14 @@
 :root {
-  --agri-primary: #1b5e20;
-  --agri-primary-dark: #124116;
-  --agri-secondary: #2e7d32;
-  --agri-light: #e8f5e9;
-  --agri-mint: #c8e6c9;
-  --agri-bg: #f7faf7;
+  --agri-primary: #374151;
+  --agri-primary-dark: #1f2937;
+  --agri-secondary: #4b5563;
+  --agri-light: #f3f4f6;
+  --agri-mint: #d1d5db;
+  --agri-bg: #f3f4f6;
   --agri-card: #ffffff;
-  --agri-border: #dce7dd;
-  --agri-text: #17261a;
-  --agri-muted: #526656;
+  --agri-border: #e5e7eb;
+  --agri-text: #111827;
+  --agri-muted: #6b7280;
   --agri-danger-bg: #fef2f2;
   --agri-danger-border: #ef4444;
   --agri-warn-bg: #fffbeb;
@@ -35,7 +35,7 @@ body {
 /* Sidebar */
 .sidebar {
   width: 265px;
-  background: linear-gradient(180deg, #164a1b 0%, #1b5e20 60%, #236b28 100%);
+  background: linear-gradient(180deg, #1f2937 0%, #374151 65%, #4b5563 100%);
   color: #ffffff;
   padding: 1.25rem 1rem;
   display: flex;
@@ -49,7 +49,7 @@ body {
   align-items: center;
   gap: 0.75rem;
   padding-bottom: 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .brand img {
@@ -65,7 +65,7 @@ body {
 
 .brand-sub {
   font-size: 0.76rem;
-  color: #c8e6c9;
+  color: #d1d5db;
 }
 
 .nav-list {
@@ -95,7 +95,7 @@ body {
 
 .nav-btn.active {
   background: #ffffff;
-  color: var(--agri-primary);
+  color: var(--agri-primary-dark);
   font-weight: 700;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
@@ -103,7 +103,7 @@ body {
 .sidebar-footer {
   margin-top: auto;
   padding-top: 0.8rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -111,7 +111,7 @@ body {
 
 .sidebar-footer label {
   font-size: 0.82rem;
-  color: #e8f5e9;
+  color: #e5e7eb;
   font-weight: 600;
 }
 
@@ -126,7 +126,7 @@ body {
 }
 
 .sidebar-footer select option {
-  color: #17261a;
+  color: #111827;
   background: #ffffff;
 }
 
@@ -135,7 +135,7 @@ body {
   border-radius: 10px;
   padding: 0.65rem 0.8rem;
   font-size: 0.78rem;
-  color: #e8f5e9;
+  color: #e5e7eb;
 }
 
 /* Main Content */
@@ -157,11 +157,11 @@ body {
 }
 
 .hero {
-  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 58%, #388e3c 100%);
+  background: linear-gradient(135deg, #374151 0%, #4b5563 58%, #6b7280 100%);
   color: #ffffff;
   padding: 1.6rem 1.9rem;
   border-radius: 18px;
-  box-shadow: 0 10px 26px rgba(27, 94, 32, 0.16);
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.12);
   margin-bottom: 1.25rem;
 }
 
@@ -172,7 +172,7 @@ body {
 
 .hero p {
   margin: 0;
-  color: #e8f5e9;
+  color: #f3f4f6;
 }
 
 .grid-2 {
@@ -198,7 +198,7 @@ body {
   border: 1px solid var(--agri-border);
   border-radius: 16px;
   padding: 1.2rem 1.35rem;
-  box-shadow: 0 4px 14px rgba(23, 38, 26, 0.05);
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.05);
   margin-bottom: 1rem;
 }
 
@@ -208,7 +208,7 @@ body {
   border-left: 5px solid var(--agri-primary);
   border-radius: 14px;
   padding: 0.95rem 1.15rem;
-  box-shadow: 0 3px 10px rgba(23, 38, 26, 0.04);
+  box-shadow: 0 3px 10px rgba(17, 24, 39, 0.04);
 }
 
 .stat-label {
@@ -221,7 +221,7 @@ body {
 .stat-value {
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--agri-primary);
+  color: var(--agri-primary-dark);
   margin-top: 0.25rem;
 }
 
@@ -243,7 +243,7 @@ body {
 
 .btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(27, 94, 32, 0.14);
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.12);
 }
 
 .btn:disabled {
@@ -272,9 +272,9 @@ body {
 }
 
 .upload-zone {
-  border: 2px dashed #9dc4a1;
+  border: 2px dashed #9ca3af;
   border-radius: 14px;
-  background: #f3faf4;
+  background: #f9fafb;
   padding: 1.5rem;
   text-align: center;
   cursor: pointer;
@@ -282,7 +282,7 @@ body {
 }
 
 .upload-zone:hover {
-  background: #e8f5e9;
+  background: #e5e7eb;
   border-color: var(--agri-primary);
 }
 
@@ -317,7 +317,7 @@ body {
 }
 
 .field-missing {
-  color: #7b8b7e;
+  color: #9ca3af;
   font-style: italic;
 }
 
@@ -340,7 +340,7 @@ body {
 }
 
 .banner-tip {
-  background: var(--agri-light);
+  background: #f9fafb;
   border: 1px solid var(--agri-mint);
   border-left: 6px solid var(--agri-primary);
   border-radius: 12px;
@@ -357,8 +357,8 @@ body {
 }
 
 .pill-green {
-  background: #dcfce7;
-  color: #166534;
+  background: #e5e7eb;
+  color: #1f2937;
 }
 
 .pill-amber {
@@ -372,7 +372,7 @@ body {
 }
 
 .progress-wrap {
-  background: #e2ede3;
+  background: #e5e7eb;
   border-radius: 999px;
   height: 10px;
   overflow: hidden;
@@ -382,7 +382,7 @@ body {
 .progress-bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #2e7d32, #66bb6a);
+  background: linear-gradient(90deg, #374151, #6b7280);
   transition: width 0.2s ease;
 }
 
@@ -402,7 +402,7 @@ body {
   padding: 0.8rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.84rem;
-  background: #f9fbf9;
+  background: #f9fafb;
 }
 
 @keyframes fadeSlideUp {

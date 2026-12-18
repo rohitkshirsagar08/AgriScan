@@ -351,7 +351,7 @@ function renderResults(res, container, allowSave) {
         <button class="btn" id="btn-print-pdf">🖨️ Print / Save as PDF</button>
         <button class="btn" id="btn-copy-txt">📋 Copy Extracted Info</button>
       </div>
-      <div id="save-feedback" style="margin-top:0.6rem; color:#1b5e20; font-weight:600;"></div>
+      <div id="save-feedback" style="margin-top:0.6rem; color:#374151; font-weight:600;"></div>
       <details style="margin-top:0.85rem;">
         <summary style="cursor:pointer; font-weight:600;">View Raw OCR Extracted Text</summary>
         <textarea class="raw-ocr-box" readonly style="margin-top:0.5rem;">${escapeHtml(res.raw_ocr_text)}</textarea>
@@ -421,7 +421,7 @@ function renderHistoryList() {
       (item) => `
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem;">
         <div>
-          <strong style="color:#1b5e20; font-size:1.05rem;">${escapeHtml(item.product_name)}</strong>
+          <strong style="color:#1f2937; font-size:1.05rem;">${escapeHtml(item.product_name)}</strong>
           <span class="pill pill-green" style="margin-left:0.5rem;">${escapeHtml(item.created_at)}</span>
           <div style="font-size:0.88rem; color:#324535; margin-top:0.35rem;">
             <strong>Active:</strong> ${escapeHtml(item.active_ingredients)} |
